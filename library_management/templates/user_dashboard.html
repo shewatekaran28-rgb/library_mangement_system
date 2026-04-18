@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard - LMS{% endblock %}
+
+{% block content %}
+<h1 class="page-title"><i class="fas fa-book-reader"></i> My Borrowed Books</h1>
+
+<div class="table-container">
+    <h2 class="table-header-title">Current & Past Loans</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in data %}
+            <tr>
+                <td><strong>{{ item.title }}</strong></td>
+                <td>{{ item.issue_date }}</td>
+                <td>{{ item.due_date }}</td>
+                <td>
+                    {% if item.return_date %}
+                        <span class="status-badge status-returned">Returned on {{ item.return_date }}</span>
+                    {% else %}
+                        <span class="status-badge status-borrowed">Currently Borrowed</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not item.return_date %}
+                        <a href="/return/{{ item.book_id }}" class="btn btn-primary action-btn">Return Book</a>
+                    {% else %}
+                        <span style="color: var(--text-secondary); font-size: 0.9rem;">Clean</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                    You have not borrowed any books yet.<br>
+                    <a href="/books" style="color: var(--primary-color); text-decoration: none; display: inline-block; margin-top: 10px;">Browse Catalog</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

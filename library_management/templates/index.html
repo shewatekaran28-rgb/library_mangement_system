@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to Modern LMS{% endblock %}
+{% block body_class %}no-sidebar{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="text-align: center; max-width: 600px; margin: 40px auto; padding: 60px 40px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--primary-color);">📚 Modern LMS</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 40px; font-size: 1.1rem;">
+        Welcome to the next generation of Library Management. Manage books, users, and borrowing systems effortlessly.
+    </p>
+
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="/login" class="btn btn-primary" style="width: auto;">Login to Account</a>
+        <a href="/register" class="btn" style="width: auto; background: transparent; border: 1px solid var(--primary-color); color: var(--primary-color);">Register New</a>
+    </div>
+</div>
+{% endblock %}

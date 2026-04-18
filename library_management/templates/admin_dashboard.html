@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - LMS{% endblock %}
+
+{% block content %}
+<h1 class="page-title"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card card-teal">
+        <h3>Total Books <i class="fas fa-book" style="float:right; opacity: 0.5; font-size: 1.5rem;"></i></h3>
+        <div class="value">{{ total_books }}</div>
+    </div>
+    
+    <div class="stat-card card-orange">
+        <h3>Books Assigned <i class="fas fa-arrow-circle-right" style="float:right; opacity: 0.5; font-size: 1.5rem;"></i></h3>
+        <div class="value">{{ issued }}</div>
+    </div>
+    
+    <div class="stat-card card-green">
+        <h3>Books Returned <i class="fas fa-arrow-circle-left" style="float:right; opacity: 0.5; font-size: 1.5rem;"></i></h3>
+        <div class="value">{{ returned }}</div>
+    </div>
+    
+    <div class="stat-card card-blue">
+        <h3>Users <i class="fas fa-users" style="float:right; opacity: 0.5; font-size: 1.5rem;"></i></h3>
+        <div class="value">{{ total_users }}</div>
+    </div>
+</div>
+
+<div class="table-container">
+    <h2 class="table-header-title">Currently Issued Books</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>User Name</th>
+                <th>Book Title</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in records %}
+            <tr>
+                <td><strong>{{ row.name }}</strong></td>
+                <td>{{ row.title }}</td>
+                <td>{{ row.issue_date }}</td>
+                <td>{{ row.due_date }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: var(--text-secondary);">No transaction records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="/add_book" class="btn btn-primary" style="width: auto;">+ Add New Book</a>
+</div>
+{% endblock %}
